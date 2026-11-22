@@ -7,3 +7,11 @@ venv/
 
 # studyフォルダ配下
 study_file/
+
+# Python・macOSのローカルファイル
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# 課題2の再生成できる出力（入力CSVは data/ で管理）
+/sales_analysis_project/output/
