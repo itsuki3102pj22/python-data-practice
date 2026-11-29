@@ -15,3 +15,8 @@ __pycache__/
 
 # 課題2の再生成できる出力（入力CSVは data/ で管理）
 /sales_analysis_project/output/
+
+# 課題3のローカルSQLiteファイル
+/backup.db
+/test.db
+/sales_analysis_project/data/sales.db
