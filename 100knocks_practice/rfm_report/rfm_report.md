@@ -51,7 +51,7 @@ style: |
     text-align: center;
     line-height: 1.4;
   }
-  section .takeaway { color: #c2410c; font-size: 32px; font-weight: 800; }
+  section .takeaway { color: #c2410c; font-size: 32px; font-weight: 800; text-align: center; }
   section .note { color: #475569; font-size: 28px; }
   section .lead {
     color: #174a87;
@@ -135,7 +135,7 @@ style: |
   section.proposal h1 { text-align: left; }
   section.proposal table { width: 92%; margin-left: 0; margin-right: auto; }
   section.proposal .takeaway,
-  section.proposal .note { width: 92%; margin-left: 0; margin-right: auto; text-align: left; }
+  section.proposal .note { width: 92%; margin-left: 0; margin-right: auto; text-align: center; }
 
   /* KPI */
   section.kpi { text-align: center; }
