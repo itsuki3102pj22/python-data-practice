@@ -20,3 +20,7 @@ __pycache__/
 /backup.db
 /test.db
 /sales_analysis_project/data/sales.db
+
+# 課題4のローカル生成物（元データから再生成可能）
+/100knocks_practice/data/*.db
+/100knocks_practice/**/__pycache__/

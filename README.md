@@ -151,3 +151,9 @@ python assignment/sales_report/sales_products2/database.py
 - `main.py` の通常実行では、`data/store_target.csv` と `data/sales_*.csv` を読み込みます。売上CSVの空ファイルと必須列（日付・店舗名・商品名・単価・販売数）を確認し、結合後の列の型を表示します。
 - 売上金額の計算と値の検証、店舗別・商品別・店舗×商品別の集計、目標達成率、日別売上と最高売上日、折れ線グラフ、Excelの出力・書式設定は関数として実装済みです。現在の `main()` ではこれらの呼び出しがコメントアウトされています。`output/sales_report.xlsx` とグラフは保存済みの出力例です。
 - `database.py` の通常実行では、コード内のサンプルで店舗別整合性チェックを行い、店舗行の不在、金額の欠損、差額を表示します。CSV取込、SQLiteへのINSERT・UPSERT、SQL集計、pandasでの重複処理とCSV出力は関数を個別に呼び出して試せます。詳しくは[店舗別売上の学習メモ](assignment/sales_report/sales_products2/README.md)を参照してください。
+
+## 課題4 RFM顧客分析
+
+`100knocks_practice/` では、データサイエンス100本ノックの公開学習用データを使い、Python・SQL・SQLite・MatplotlibでRFM顧客分析を行いました。顧客別の購入回数・最終購入からの経過日数・累計購入金額を集計し、顧客セグメントごとの売上構成比と販売促進施策を考察しています。
+
+詳しい前処理、購入単位の定義、スコア基準、分類条件、分析結果、限界は[RFM分析プロジェクト](100knocks_practice/rfm_report/)を参照してください。元のPython学習コードは[`python/practice_01.py`](100knocks_practice/python/practice_01.py)、SQL学習コードは[`sql/practice_01.py`](100knocks_practice/sql/practice_01.py)に残しています。
