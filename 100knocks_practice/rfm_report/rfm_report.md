@@ -62,8 +62,8 @@ style: |
     margin: 0 auto 24px;
   }
   /* 行数の多い表 */
-  section.compact table { font-size: 28px; margin: 8px auto; }
-  section.compact th, section.compact td { padding: 8px 14px; }
+  section.compact table { font-size: 28px; margin: 5px auto; }
+  section.compact th, section.compact td { padding: 5px 14px; }
 
   /* 表紙 */
   section.cover { justify-content: center; align-items: center; text-align: center; padding: 48px 72px; }
@@ -99,14 +99,43 @@ style: |
     counter-reset: step;
   }
   section.bullets li, section.steps li {
-    margin: 0; padding: 20px 25px; font-size: 34px; line-height: 1.4;
-    background: #f8fafc; border-left: 5px solid #174a87; border-radius: 4px;
+    margin: 0; padding: 20px 15px; font-size: 34px; line-height: 1.4;
+    background: #f8fafc; border-left: 0; border-radius: 4px;
+  }
+  section.bullets ul li { position: relative; padding-left: 30px; }
+  section.bullets ul li::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 5px; background: #174a87; border-radius: 4px;
   }
   section.steps li { display: flex; align-items: center; gap: 24px; font-size: 33px; font-weight: 700; background: #f1f5f9; border-left: 0; }
+  section.future {
+  justify-content: flex-start;
+  padding-top: 150px;
+  }
+  /* 分析の流れ：タイトル領域と項目を分離し、5項目を均等に配置 */
+  section.steps { justify-content: flex-start; padding-top: 120px; }
+  section.steps ol { gap: 12px; height: auto; }
+  section.steps li { box-sizing: border-box; min-height: 68px; padding: 12px 20px; line-height: 1.25; }
   section.steps li, section.bullets ol li { counter-increment: step; }
   section.steps li::before, section.bullets ol li::before { content: '0' counter(step); color: #174a87; font-size: 36px; font-weight: 800; min-width: 58px; }
-  section.bullets ol li { display: block; }
-  section.bullets ol li::before { display: inline-block; margin-right: 20px; }
+  /* 番号付き箇条書きは左ボーダーと番号の表示領域を分離 */
+  section.bullets ol li {
+    display: flex; align-items: center; gap: 20px;
+    border-left: 0; padding: 1px 25px;
+  }
+  section.bullets ol li::before {
+    display: block; flex: 0 0 58px; margin-right: 0;
+  }
+
+  /* 数値強調ページの見出しは左寄せで統一 */
+  section.metric h1 { text-align: left; }
+
+  /* 提案パートはタイトル下から配置し、中央寄りになりすぎないようにする */
+  section.proposal { justify-content: flex-start; padding-top: 0px; }
+  section.proposal h1 { text-align: left; }
+  section.proposal table { width: 92%; margin-left: 0; margin-right: auto; }
+  section.proposal .takeaway,
+  section.proposal .note { width: 92%; margin-left: 0; margin-right: auto; text-align: left; }
 
   /* KPI */
   section.kpi { text-align: center; }
@@ -128,12 +157,12 @@ style: |
 
   /* 2カラム比較 */
   section.dual table { table-layout: fixed; }
-  section.dual td { width: 50%; padding: 32px 24px; font-size: 32px; line-height: 1.5; }
+  section.dual td { width: 50%; padding: 3px 24px; font-size: 32px; line-height: 1.5; }
 
   /* まとめ */
   section.statement { gap: 18px; }
   section.statement p {
-    box-sizing: border-box; width: 96%; margin: 0 auto; padding: 20px 24px;
+    box-sizing: border-box; width: 96%; margin: 5 auto; padding: 20px 24px;
     font-size: 34px; line-height: 1.4; background: #f8fafc;
     border-left: 5px solid #174a87; border-radius: 4px;
   }
@@ -388,7 +417,7 @@ Python × SQL × Customer Analytics
 
 ---
 
-<!-- _class: bullets -->
+<!-- _class: proposal bullets -->
 
 # ⑤ 販売促進施策の優先順位
 
@@ -401,7 +430,7 @@ Python × SQL × Customer Analytics
 
 ---
 
-<!-- _class: steps -->
+<!-- _class: proposal steps -->
 
 # 提案：商品構成の改善
 
@@ -411,7 +440,7 @@ Python × SQL × Customer Analytics
 
 ---
 
-<!-- _class: dual -->
+<!-- _class: proposal dual -->
 
 # 提案：再購入促進と顧客維持
 
@@ -422,6 +451,8 @@ Python × SQL × Customer Analytics
 <p class="takeaway">再購入の促進と既存顧客の維持を並行する</p>
 
 ---
+
+<!-- _class: proposal -->
 
 # 施策の効果を確認する
 
@@ -435,7 +466,7 @@ Python × SQL × Customer Analytics
 
 ---
 
-<!-- _class: bullets -->
+<!-- _class: bullets future -->
 
 # ⑥ 今後の課題
 
